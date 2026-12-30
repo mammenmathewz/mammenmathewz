@@ -23,7 +23,7 @@ I'm Mammen, a **software engineer from Kerala, India**. Curiosity got me into so
 - 🔭 I like digging into distributed systems, identity, and what happens to a request after it leaves your browser.
 - 🏢 I built **[Octaview](https://octaview.tech)** so candidates and interviewers could talk, write code together, and run it in the same place. [Explore the repos →](https://github.com/Octaview-b2b)
 - 📝 I write about the things that broke, and occasionally broke me, on **[Medium](https://medium.com/@mammen999)**.
-- ❓ Ask me about Keycloak, OIDC, Cerbos, or why your JWT is 4 KB of regret.
+- ❓ Ask me about IDP, OIDC, PDP, or why your JWT is 4 KB of regret.
 
 ---
 
