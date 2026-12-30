@@ -16,30 +16,31 @@
 
 ## 🧭 About Me
 
-I was supposed to be a merchant navy officer. Somewhere between learning knots and learning ropes, I found out `epoll()` is more addictive than actual sailing — no seasickness, and the only thing that capsizes is your prod deployment at 2 AM.
+I trained for the merchant navy and ended up teaching myself to code. I still spend a surprising amount of time figuring out why a port is closed.
 
-Now I'm a **Software Engineer at Singularis Ventures**, working on **Platform, Identity & Infrastructure**. I spend my days convincing three regional Keycloak clusters to agree on who a user is, and my nights convincing myself that "it works on my machine" is a valid production strategy (it is not).
+I'm Mammen, a **software engineer from Kerala, India**. Curiosity got me into software. My favourite part is still that moment when I go from “I have no idea how this works” to “Wait, I could build this.”
 
-- 🔭 Currently building distributed IAM, multi-region proxies, and fine-grained authorization at **Singularis WoW**
-- 🏢 Also building **[Octaview](https://octaview.tech)**, a B2B SaaS recruitment platform — check the org: **[Octaview-b2b on GitHub →](https://github.com/Octaview-b2b)**
-- 📝 I write about the things that broke me, on **[Medium](https://medium.com/@mammen999)**
-- ❓ Ask me about auth (Keycloak/OIDC/Cerbos), distributed systems, or why your JWT is 4KB of regret
+- 🔭 I like digging into distributed systems, identity, and what happens to a request after it leaves your browser.
+- 🏢 I built **[Octaview](https://octaview.tech)** so candidates and interviewers could talk, write code together, and run it in the same place. [Explore the repos →](https://github.com/Octaview-b2b)
+- 📝 I write about the things that broke, and occasionally broke me, on **[Medium](https://medium.com/@mammen999)**.
+- ❓ Ask me about Keycloak, OIDC, Cerbos, or why your JWT is 4 KB of regret.
 
 ---
 
-## 🏗️ At Work — Singularis Ventures
+## 🏗️ What I built at Singularis Ventures
 
-Building the platform, identity, and infrastructure layer for **Singularis WoW**:
+As a **Software Engineer** on **Singularis WoW**, I worked on the platform, identity, and infrastructure behind the product. A lot of that work came down to three questions. Who’s making this request? What can they access? And which region holds the data?
 
-- **Multi-region IAM** — three regional Keycloak clusters, realm-based tenant isolation, one Security Interface pretending it's all simple
-- **Cerbos-backed authorization** — RBAC/ABAC/PBAC over gRPC, because a JWT with your entire permission tree in it is a war crime
-- **Zero Trust API Gateway** — JWT validation, rate limiting, structured audit logging
-- **Multi-region streaming proxy** — request streams piped end-to-end, GDPR-compliant, constant memory, no buffering entire payloads like some kind of animal
-- **Federated schema-driven API** — one endpoint, many regions, no one downstream knows the difference
-- **Multi-tenant portfolio platform** — Keycloak for identity, PostgreSQL/Prisma for domain data
-- **AI-powered MDM** — vector embeddings + semantic scoring to stop duplicate garbage data from reaching the database
-- **LLM resume microservice** — event-driven, IBM Granite-powered, actually understands a resume better than most humans skimming one in six seconds
-- **Pluggable storage engine** — provider-agnostic streaming + presigned URLs, EventBridge-driven lifecycle events
+- **Identity** — Centralized sign-in and role management for five tenants across three regional Keycloak clusters.
+- **Authorization** — Used Cerbos over gRPC to check roles and attributes without stuffing the entire permission tree into a JWT.
+- **API gateway** — Built a gateway for 18+ microservices with JWT validation, rate limiting, IP allowlisting, custom headers, and audit logs.
+- **Regional access** — Restricted the credentials for accessing protected regional data to the security interface and proxy. They obtained tokens from the appropriate Keycloak realm.
+- **Streaming** — Built a proxy that forwarded HTTP requests and responses across regions without loading entire files into memory.
+- **Federated API** — Brought data from multiple regional services together behind one schema-driven endpoint.
+- **Portfolios** — Redesigned the APIs and migrated every user to a new PostgreSQL schema without losing data. Users could create multiple portfolios and choose what to share in each.
+- **Data quality** — Used embeddings to flag likely duplicates in master data and confidence scores to decide which updates to automate.
+- **Résumé parsing** — Built an event-driven service that used IBM Granite to extract structured data from résumés.
+- **File storage** — Supported streaming transfers and presigned URLs, with AWS EventBridge tracking uploads and webhooks notifying downstream services.
 
 ---
 
