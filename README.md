@@ -22,70 +22,8 @@ Now I'm a **Software Engineer at Singularis Ventures**, working on **Platform, I
 
 - 🔭 Currently building distributed IAM, multi-region proxies, and fine-grained authorization at **Singularis WoW**
 - 🏢 Also building **[Octaview](https://octaview.tech)**, a B2B SaaS recruitment platform — check the org: **[Octaview-b2b on GitHub →](https://github.com/Octaview-b2b)**
-- ⚙️ Currently obsessed with: **WireFlow**, a TCP proxy I wrote in raw C because apparently Node.js wasn't punishing me enough
 - 📝 I write about the things that broke me, on **[Medium](https://medium.com/@mammen999)**
 - ❓ Ask me about auth (Keycloak/OIDC/Cerbos), distributed systems, or why your JWT is 4KB of regret
-
----
-
-## 🚀 Currently Shipping: WireFlow
-
-> A non-blocking TCP proxy written in C using Linux `epoll`, built from scratch because I wanted to know what nginx does for a living.
-
-Single thread. Zero `malloc` in the hot path. Edge-triggered `epoll` doing the work of what would otherwise be a small army of threads complaining about context switches.
-
-**Architecture at a glance:**
-- `epoll` edge-triggered event loop — one thread handles every connection, no drama
-- O(1) fd → connection lookup via a direct-indexed `fd_to_conn[]` array
-- Non-blocking async upstream connect with `EINPROGRESS` handled properly (not vibes-based)
-- 8KB ring buffer per direction per connection — the garbage collector's day off
-- `EPOLLOUT`-driven buffer drain — no silently dropped partial writes
-- Backpressure: reads pause when the buffer's full, resume on drain
-- `TCP_NODELAY` everywhere — Nagle's algorithm was not invited
-- `SIGPIPE` ignored — dead peers get handled via `errno`, not a crash log
-
-### 📊 It also happens to be fast
-
-**Baseline throughput** (WSL2, loopback, Python echo backend)
-
-| Concurrent clients | Throughput (req/s) | p50 latency | p99 latency | Errors |
-|---|---|---|---|---|
-| 1 | 9,173 | 80μs | 852μs | 0 |
-| 10 | 17,284 | 475μs | 1,510μs | 0 |
-| 50 | 25,100 | 1,320μs | 5,290μs | 0 |
-| 100 | 25,012 | 2,223μs | 11,092μs | 0 |
-
-**Break-point test**
-
-| Concurrent clients | Throughput (req/s) | p50 latency | p99 latency | Errors |
-|---|---|---|---|---|
-| 100 | 9,464 | 5,554μs | 19,730μs | 0 |
-| 250 | 9,247 | 9,046μs | 25,562μs | 0 |
-| 500 | 8,777 | 9,987μs | 25,514μs | 0 |
-| 1,000 | 8,547 | 10,209μs | 26,353μs | 0 |
-| 2,000 | 8,659 | 10,673μs | 26,408μs | 0 |
-| 5,000 | 8,235 | 10,756μs | 28,724μs | 0 |
-
-**High-load test**
-
-| Concurrent clients | Throughput (req/s) | p50 latency | p99 latency | Errors |
-|---|---|---|---|---|
-| 5,000 | 10,534 | 3,001μs | 9,560μs | 0 |
-| 7,500 | 10,468 | 3,067μs | 9,431μs | 0 |
-| 10,000 | 10,328 | 3,150μs | 9,575μs | 0 |
-| 12,500 | 10,374 | 3,081μs | 9,639μs | 0 |
-| 15,000 | 9,835 | 3,198μs | 10,920μs | 0 |
-
-**Zero connection errors up to 15,000 concurrent clients.** p99 stayed under 11ms across the entire range. The real bottleneck was Python's GIL on the echo backend — WireFlow was just standing there, arms crossed, waiting for it to catch up.
-
-```bash
-make && ./build/wireflow
-python3 benchmarks/backend.py     # start echo backend
-python3 benchmarks/bench.py       # baseline
-ulimit -n 65536 && python3 benchmarks/breakpoint2.py   # break-point test
-```
-
-**What building it actually taught me:** why `epoll` edge-triggered mode demands you drain to `EAGAIN` or it will silently hate you forever, why `O_NONBLOCK` isn't optional with `EPOLLET`, how proxies bidirectionally map `client_fd ↔ upstream_fd`, why a blocking `accept()` quietly kills your concurrency, how ring buffers survive partial reads/writes without a single `malloc`, and how to actually read a p99 instead of just screenshotting it for a slide.
 
 ---
 
@@ -133,7 +71,7 @@ Building the platform, identity, and infrastructure layer for **Singularis WoW**
 
 | Project | What it is |
 |---|---|
-| **[WireFlow](https://github.com/mammenmathewz/WireFlow)** | Non-blocking `epoll`-based TCP proxy in C — 15,000 concurrent clients, zero errors |
+| **[WireFlow](https://github.com/mammenmathewz/WireFlow)** | Non-blocking `epoll`-based TCP proxy in C |
 | **[Octaview](https://github.com/Octaview-b2b)** | B2B recruitment SaaS — WebRTC interviews, CRDT collaborative code editor, self-managed Judge0 execution cluster |
 | **[Loggasm](https://www.npmjs.com/package/loggasm)** | Express logging & error-handling middleware, published on NPM |
 
